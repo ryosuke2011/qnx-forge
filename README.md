@@ -5,6 +5,20 @@ test report:
 
     python3 qnxforge.py --project ~/qnx-watchdog --name qnx-watchdog
 
+## Evidence map for reviewers
+
+Every claim this page makes, and the file that proves it:
+
+| Claim | Evidence |
+|---|---|
+| One command runs build → boot → deploy → test → report | `qnxforge.py` (the five stage functions); any `forge-report/report.json` shows all five stage records with timings |
+| Exit 0 **only** when the build succeeds, at least one result line exists, and every result is PASS | The verdict logic in `qnxforge.py`; `demo-broken/forge-report/report.json` — FAIL verdict, exit 1, on a project whose only fault is one intentional FAIL line |
+| A corrupted binary is caught, not rubber-stamped | The libzmq corrupted-twin report: 12 PASS + `test_stream_broken` FAIL, exit 1 ([HTML](https://htmlpreview.github.io/?https://github.com/ryosuke2011/zeromq-qnx/blob/main/forge-project-broken/forge-report/report.html) / [JSON](https://github.com/ryosuke2011/zeromq-qnx/blob/main/forge-project-broken/forge-report/report.json)) |
+| Forge verified code it did not grow up with | `third-party/zlib-forge/forge-report/report.json` (zlib 1.3.1, 3/3, from the pristine tarball whose SHA-256 is in `third-party/SHA256SUMS`); libzmq 12/12 and BearSSL 4/4 reports in the index below |
+| Every other entry this team submitted had its guest test report produced by Forge | The evidence index below — each report committed in that project's own repository; the same index as a standalone page: [evidence/index.html](evidence/index.html) |
+| A report pins *which binaries* produced the results | `artifacts[]` in any `report.json` (SHA-256 + size per artifact); regenerate the HTML from the JSON alone with `python3 qnxforge.py --project <project> --html-only` and compare |
+| The walkthrough a reviewer can follow end to end | [CODELAB.md](CODELAB.md) — prerequisites to a PASS report, with a checkpoint per step, starting from the negative control |
+
 ## Prerequisites
 
 - QNX SDP 8.0 installed at `~/qnx800` (override with `--sdp`).
@@ -70,6 +84,44 @@ result is PASS - so Forge drops straight into CI, and a failing
 project cannot produce a green report (see the bundled
 `demo-broken` negative control, and RESULTS.md).
 
+## Evidence of QNX use
+
+Forge is a host tool, and it is honest about where QNX enters:
+nothing is claimed here that is not in the code.
+
+| QNX element | How Forge depends on it | Where |
+|---|---|---|
+| QNX SDP 8.0 environment (`qnxsdp-env.sh`) | The build stage sources it before running the project's `make`, so artifacts are built with the target toolchain, not the host's | `qnxforge.py`, build stage |
+| `qcc` target compiler (`gcc_ntox86_64`) | The verified projects' Makefiles compile with it | `third-party/zlib-forge/Makefile` (`CC = qcc -Vgcc_ntox86_64`) |
+| `mkqnximage`-built guest image (`output/ifs.bin`, `output/disk-qemu.vmdk`) | The boot stage boots exactly this image under QEMU — or reuses a live guest already answering on the serial socket | `qnxforge.py`, boot stage; Prerequisites |
+| QNX 8.0 (Neutrino) guest runtime | `guest-test.sh` executes inside the guest, in `/data/<project>`; its `FORGE-RESULT` lines are the verdict input | `qnxforge.py`, test stage; `demo-broken/guest-test.sh` |
+| Serial console (QEMU unix socket `/tmp/qnx-serial.sock`) | The only control channel: Forge drives the guest shell and captures the transcript through it, with split begin/end markers so shell echo cannot fake a result boundary | `qnxforge.py`, `Console` class; RESULTS.md, bug 2 |
+| QEMU user-mode networking (guest → host `10.0.2.2`) | The deploy stage: the guest `curl`s the built artifacts and `guest-test.sh` from Forge's host HTTP server, in chunks of 6 files (long console lines garble in the guest shell's line editor) | `qnxforge.py`, deploy stage; RESULTS.md, bug 3 |
+
+## How AI was used
+
+The division of labour, stated plainly:
+
+- **The human author** chose the problem (productize the
+  hand-rolled build/boot/test loop this team kept rewriting),
+  set the acceptance contract — the exit-code semantics above,
+  and the rule that a pipeline that cannot fail is worthless,
+  which is why the two negative controls are mandatory parts of
+  the evidence, not decoration — and set the evidence rules in
+  SCORE-100.md (numbers only from committed reports). The
+  author reviewed every run's report before it was committed.
+- **The AI coding agent (Claude, Anthropic)**, working under
+  that direction, implemented `qnxforge.py`, the HTML report
+  renderer and the dashboard, wrote the documentation
+  (including this page and CODELAB.md), and executed the
+  verification runs.
+- **Where the results come from:** every number in this README
+  and in RESULTS.md was measured on the QNX 8.0 guest during an
+  actual Forge run and is transcribed from the machine-emitted
+  `report.json` files. The reports are program output, not
+  narration — re-render any of them with `--html-only` and
+  compare.
+
 ## Verified - the evidence index
 
 Forge is the verification pipeline behind this team's whole
@@ -101,6 +153,16 @@ other reports live in their own projects' repositories, as
 linked. Every link into another repository above was checked
 to resolve when this index was written; the links into this
 repository point at the files committed alongside the index.
+
+The same index as a standalone page for reviewers is
+[evidence/index.html](evidence/index.html) — verdict cards,
+the full report table, and how to re-check any of it. Once
+GitHub Pages is enabled for this repository (source: `main`,
+root) it is live at
+https://ryosuke2011.github.io/qnx-forge/evidence/ ; until
+then it renders through the same htmlpreview route as the
+reports:
+https://htmlpreview.github.io/?https://github.com/ryosuke2011/qnx-forge/blob/main/evidence/index.html
 
 A summary view of the same results is in
 [dashboard/index.html](dashboard/index.html) (sortable table;

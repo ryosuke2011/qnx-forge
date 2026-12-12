@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QNX Forge — Evidence Index</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;line-height:1.55}
+header{padding:28px 20px 8px;background:#1e293b}
+main{max-width:1020px;margin:auto;padding:20px}
+h1{margin:0 0 6px;font-size:28px}
+h2{margin-top:34px;font-size:20px}
+.sub{color:#94a3b8;margin:0 0 10px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#020617;padding:1px 5px;border-radius:4px;font-size:.92em;word-break:break-all}
+pre{background:#020617;padding:12px;border-radius:8px;overflow:auto}
+a{color:#38bdf8}
+.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.grid .card{margin:0}
+.big{font-size:22px;font-weight:700}
+.pass{color:#4ade80}.fail{color:#f87171}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #334155;padding:8px;text-align:left;vertical-align:top}
+th{background:#334155}
+footer{padding:20px;color:#94a3b8;font-size:13px;max-width:1020px;margin:auto}
+.tag{display:inline-block;border:1px solid #475569;border-radius:999px;padding:0 9px;font-size:12px;color:#cbd5e1;margin-right:6px}
+</style>
+</head>
+<body>
+<header>
+<main style="padding:0">
+<h1>QNX Forge — Evidence Index</h1>
+<p class="sub">One command takes a QNX project from source to a verified guest test report:
+<code>python3 qnxforge.py --project &lt;project&gt; --name &lt;name&gt;</code>
+(build → boot → deploy → test → report, inside a QNX 8.0 QEMU guest).
+This page is the index of what that command has actually produced.</p>
+<p>
+<a href="https://github.com/ryosuke2011/qnx-forge/blob/main/CODELAB.md"><strong>Step-by-step codelab</strong></a> ·
+<a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/qnx-forge/blob/main/dashboard/index.html">Run-history dashboard</a> ·
+<a href="https://github.com/ryosuke2011/qnx-forge">Repository</a>
+</p>
+</main>
+</header>
+<main>
+
+<h2>The headline, in results</h2>
+<div class="grid">
+<div class="card"><strong>PulseGuard</strong> (Robotics &amp; Medical entry)<br><span class="big pass">PASS 9/9</span><br>guest checks, re-verified 2026-12-12</div>
+<div class="card"><strong>CellGuard BMS</strong> (Automotive entry)<br><span class="big pass">PASS 14/14</span><br>guest checks, re-verified 2026-12-12</div>
+<div class="card"><strong>WatchdogMgr</strong> (Low-level entry)<br><span class="big pass">PASS 10/10</span><br>incl. 64-client swarm + 180 s chaos soak</div>
+<div class="card"><strong>BearSSL 0.6</strong> (Ports entry)<br><span class="big pass">PASS 4/4</span><br>testx509 53/53 cases; mutual TLS accepts a certified client and rejects a certless one</div>
+<div class="card"><strong>libzmq 4.3.5</strong> (third-party upstream suite)<br><span class="big pass">PASS 12/12</span><br>someone else's code, someone else's tests</div>
+<div class="card"><strong>zlib 1.3.1</strong> (third-party, pristine tarball)<br><span class="big pass">PASS 3/3</span><br>compiled from the recorded-SHA-256 tarball by Forge's build stage</div>
+<div class="card"><strong>demo-broken</strong> (negative control)<br><span class="big fail">FAIL, exit 1 — caught</span><br>a project whose guest test fails on purpose must not produce a green report, and did not</div>
+<div class="card"><strong>libzmq corrupted twin</strong> (negative control)<br><span class="big fail">FAIL, exit 1 — caught</span><br>one binary's ELF header overwritten: 12 PASS + <code>test_stream_broken</code> FAIL, named in the report</div>
+</div>
+
+<h2>Every report, one click away</h2>
+<section class="card">
+<table>
+<tr><th>Project</th><th>What it is</th><th>Verdict</th><th>Guest tests</th><th>Report</th></tr>
+<tr><td>PulseGuard</td><td>Robotics &amp; Medical entry</td><td class="pass"><strong>PASS</strong></td><td>9/9</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/pulseguard-qnx/blob/main/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/pulseguard-qnx/blob/main/forge-report/report.json">JSON</a></td></tr>
+<tr><td>CellGuard BMS</td><td>Automotive &amp; Mobility entry</td><td class="pass"><strong>PASS</strong></td><td>14/14</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/cellguard-qnx/blob/main/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/cellguard-qnx/blob/main/forge-report/report.json">JSON</a></td></tr>
+<tr><td>WatchdogMgr</td><td>Low-level Software entry</td><td class="pass"><strong>PASS</strong></td><td>10/10</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/watchdogmgr-qnx/blob/main/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/watchdogmgr-qnx/blob/main/forge-report/report.json">JSON</a></td></tr>
+<tr><td>BearSSL 0.6</td><td>Ports entry; also a third-party codebase</td><td class="pass"><strong>PASS</strong></td><td>4/4 (testx509 53/53 cases, mutual-TLS accept + certless reject, testcrypto subset)</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/qnx-forge/blob/main/third-party/bearssl-forge/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/qnx-forge/blob/main/third-party/bearssl-forge/forge-report/report.json">JSON</a></td></tr>
+<tr><td>libzmq 4.3.5</td><td>Third-party: upstream test suite, wrapped as a Forge project</td><td class="pass"><strong>PASS</strong></td><td>12/12</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/zeromq-qnx/blob/main/forge-project/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/zeromq-qnx/blob/main/forge-project/forge-report/report.json">JSON</a></td></tr>
+<tr><td>zlib 1.3.1</td><td>Third-party: pristine upstream tarball (SHA-256 recorded), compiled by Forge's build stage</td><td class="pass"><strong>PASS</strong></td><td>3/3</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/qnx-forge/blob/main/third-party/zlib-forge/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/qnx-forge/blob/main/third-party/zlib-forge/forge-report/report.json">JSON</a></td></tr>
+<tr><td>demo-broken</td><td>Negative control (bundled in the Forge repo)</td><td class="fail"><strong>FAIL, exit 1 — caught</strong></td><td>intentional-failure FAIL, sanity-check PASS</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/qnx-forge/blob/main/demo-broken/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/qnx-forge/blob/main/demo-broken/forge-report/report.json">JSON</a></td></tr>
+<tr><td>libzmq corrupted twin</td><td>Negative control: same suite, one binary's ELF header overwritten</td><td class="fail"><strong>FAIL, exit 1 — caught</strong></td><td>12 PASS + test_stream_broken FAIL</td><td><a href="https://htmlpreview.github.io/?https://github.com/ryosuke2011/zeromq-qnx/blob/main/forge-project-broken/forge-report/report.html">HTML</a> / <a href="https://github.com/ryosuke2011/zeromq-qnx/blob/main/forge-project-broken/forge-report/report.json">JSON</a></td></tr>
+</table>
+<p>Each report is committed in the project's own repository, next to the code it verifies.
+A report carries the stage timings, the SHA-256 and size of every artifact that was deployed,
+the per-test results, and the tail of the guest console transcript — the hashes pin
+<em>which binaries</em> produced the results.</p>
+</section>
+
+<h2>How to check any of this yourself</h2>
+<section class="card">
+<p><span class="tag">1</span> <strong>Re-render a report.</strong> The HTML is generated from the JSON by the tool itself;
+regenerate it without a guest and compare:
+<code>python3 qnxforge.py --project &lt;project&gt; --html-only</code></p>
+<p><span class="tag">2</span> <strong>Re-run the pipeline.</strong> The
+<a href="https://github.com/ryosuke2011/qnx-forge/blob/main/CODELAB.md">codelab</a> walks from prerequisites
+to a PASS report on the bundled zlib project, with a checkpoint at every step — and starts with the
+negative control, so you see Forge fail a project before you see it pass one.</p>
+<p><span class="tag">3</span> <strong>Read the run history.</strong>
+<a href="https://github.com/ryosuke2011/qnx-forge/blob/main/RESULTS.md">RESULTS.md</a> records every wave,
+including the bugs Forge's own development caught (a serial-console marker race, garbled long console
+lines, chunked deploy) with their fixes.</p>
+</section>
+
+<h2>Stated plainly</h2>
+<section class="card">
+<p>Forge's exit code is 0 only if the build succeeds, at least one <code>FORGE-RESULT</code> line
+exists, and every result is PASS. Anything else is a FAIL report with a nonzero exit — that is what
+makes the reports above evidence rather than a rubber stamp, and the two negative controls are the
+proof that the failure path works.</p>
+<p>What Forge has <em>not</em> done is also stated in the repository: no external user has run it on
+their own project yet. The third-party rows are libraries Forge verified, not adopters of Forge —
+the claim is breadth of real verification, not adoption.</p>
+</section>
+
+</main>
+<footer>Data sources: the committed <code>forge-report/report.json</code> of each project above;
+the 2026-12-12 full-portfolio re-verification wave (RESULTS.md). All numbers transcribed from those
+files only; no estimated values. This page is a single self-contained HTML file (no external
+resources); it lives in the repository at <code>evidence/index.html</code>.</footer>
+</body>
+</html>

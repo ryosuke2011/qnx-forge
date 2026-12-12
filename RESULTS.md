@@ -126,3 +126,32 @@ Forge itself:
 - Unchanged, stated plainly: external adoption is still zero;
   the third-party rows are libraries Forge verified, not
   users of Forge.
+
+## Wave 4 (2026-12-13): the king's live surface, reproduced (documentation only)
+
+No new guest runs in this wave either (the shared guest was
+locked by a parallel task; the one host-side mechanic relied
+on below, `--html-only` regeneration, was re-verified against
+a copy of demo-broken: exit 0, report.html regenerated). What
+changed is the *surface* a reviewer lands on, following the
+pattern of the category's top entry (a live page + a stepped
+codelab):
+
+- evidence/index.html: the evidence index as a single
+  self-contained page — verdict cards in result sentences
+  (libzmq 12/12, BearSSL 4/4, zlib 3/3, both negative controls
+  caught), the full per-report link table, and how to re-check
+  any of it. Linked from the README; designed to be the
+  Devpost "Try it out" target once GitHub Pages is enabled.
+- CODELAB.md: the stepped walkthrough — prerequisites,
+  contract, --html-only re-render, the demo-broken negative
+  control, the zlib run, your own project — with a checkpoint
+  per step and a troubleshooting table built from the failure
+  modes qnxforge.py actually has (90 s boot wait, 300 s test
+  budget, chunked deploy, the no-Makefile build failure).
+- README: an "Evidence map for reviewers" at the top (claim →
+  evidence file), an "Evidence of QNX use" table (QNX element
+  → where Forge depends on it → file), and a "How AI was used"
+  section separating the human's contract and evidence rules
+  from the AI agent's implementation and run execution.
+- Unchanged, stated plainly: external adoption is still zero.
