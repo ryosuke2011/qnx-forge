@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Downloaded third-party source archives (provenance in third-party/SHA256SUMS)
+/third-party/*.tar.gz
+
+# Build output of the zlib Forge verification project
+/third-party/zlib-forge/build/

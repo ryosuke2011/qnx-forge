@@ -1,0 +1,98 @@
+# QNX Forge - verification results (2026-12-11, QNX 8.0 QEMU x86_64 guest;
+# 2026-12-12 brush-up: third-party set grows to three projects,
+# HTML reports, full portfolio re-verified - last section)
+
+Forge was run end-to-end (build -> boot -> deploy -> test ->
+report) against three projects. Reports are committed under each
+project's forge-report/ directory (report.json + REPORT.md).
+
+| Project | Verdict | Exit | Guest tests |
+|---------|---------|------|-------------|
+| qnx-watchdog (WatchdogMgr) | PASS | 0 | healthy-feeds, hang-miss-detected, status-table - all PASS |
+| qnx-pulseguard (PulseGuard) | PASS | 0 | normal-72-exact, no-false-alarm - all PASS |
+| demo-broken (negative control) | FAIL | 1 | sanity-check PASS, intentional-failure FAIL - caught |
+
+The negative control matters: a pipeline that cannot fail is a
+rubber stamp. Forge exits nonzero and reports FAIL when any guest
+test fails, and also when the build fails or no result lines are
+produced.
+
+## Brush-up (2026-12-11): a third-party project, verified both ways
+
+The audit's point was that Forge had only ever verified its own
+family. It has now run a project it did not grow up with: the
+**upstream libzmq 4.3.5 test suite** (someone else's code,
+someone else's tests), wrapped as qnx-zeromq/forge-project -
+12 test programs across the inproc / tcp / ipc transports plus
+core behaviour tests, staged from the binaries that the suite's
+own guest runner had already passed 27/27.
+
+| Project | Verdict | Exit | Guest tests |
+|---------|---------|------|-------------|
+| qnx-zeromq/forge-project (upstream libzmq) | PASS | 0 | 12/12 upstream tests PASS |
+| qnx-zeromq/forge-project-broken (negative control) | FAIL | 1 | 12 PASS + test_stream_broken FAIL - corrupted artifact caught |
+| qnx-pulseguard (re-run, extended guest test) | PASS | 0 | 6 checks: normal-72-exact, no-false-alarm, arrest-asystole, arrest-not-leadoff, leadoff-detected, leadoff-not-asystole - all PASS |
+
+The broken twin is the same suite plus one deliberately
+corrupted binary (ELF header overwritten - a stand-in for a
+corrupted deployment). Forge reported FAIL with exit code 1 and
+named the failed test; the 12 genuine tests still passed, so the
+FAIL is attributable to exactly the injected fault.
+
+Report contents (per run): stage timings, SHA-256 + size of every
+built artifact, per-test results, console transcript tail. The
+hashes pin *which binaries* produced the results.
+
+## Bugs Forge's own development caught
+1. The guest shell prints no fresh prompt on a new console
+   connection until input arrives - the driver now sends a newline
+   before waiting for the prompt.
+2. Serial-console marker race: the shell echoes the input line, so
+   a naive end-marker appears in the echo *before* the command
+   runs, truncating capture. Forge splits the marker string in the
+   sent line ("FORGE-END-""TAG") so only real output contains the
+   contiguous marker.
+3. Long console lines garble in the guest shell's line editor:
+   the libzmq project's one-line deploy command (~1,100 chars,
+   14 artifacts) came back with BEL/backspace noise and a
+   truncated filename ("test_pair_in"), and the deploy timed
+   out. Forge now deploys in chunks of 6 files per command.
+   Found by the brush-up run above; the same run passes with
+   the chunked deploy.
+
+## Brush-up wave 2 (2026-12-12): three third-party projects, HTML reports, full portfolio re-verified
+
+**Third-party set: 1 -> 3 projects.** Forge has now verified
+two more codebases it did not grow up with, both wrapped as
+Forge projects in `third-party/` and inventoried in
+THIRD-PARTY-CANDIDATES.md:
+
+| Project | Verdict | Guest tests |
+|---|---|---|
+| BearSSL 0.6 (qnx-bearssl wrapper) | PASS | 4/4: testx509 53/53 cases, mutual-TLS handshake, certless client rejected, testcrypto cross-family subset (20 suites) |
+| zlib 1.3.1 (third-party/zlib-forge) | PASS | 3/3: version banner, upstream example suite (rc=0), minigzip round-trip |
+| upstream libzmq (re-run, current library) | PASS | 12/12 |
+
+zlib was fetched as the pristine v1.3.1 tarball from the
+upstream GitHub mirror (SHA-256 recorded in
+`third-party/SHA256SUMS`); the Forge build stage compiles it
+with the SDP toolchain, so the verification covers the build,
+not just prebuilt binaries. BearSSL's full testcrypto (99
+suites) takes 428 s in this guest and exceeds the 300 s test
+budget, so its Forge gate runs a named 20-suite subset and
+the full run stands as standalone evidence in the BearSSL
+entry's logs - the split is documented in both places.
+
+**Negative controls re-verified**: demo-broken FAILs on its
+intentional-failure check; the corrupted libzmq twin FAILs
+on test_stream_broken with the 12 genuine tests passing.
+
+**HTML reports**: every run now also writes `report.html`
+(single self-contained file, no external references) next to
+report.json / REPORT.md, and `--html-only` regenerates it
+from an existing report without a guest run.
+
+**Full portfolio re-verified in this wave** (all PASS):
+PulseGuard 9/9, CellGuard BMS 14/14, WatchdogMgr 10/10
+(swarm raised to 64 clients, chaos soak 180 s), BearSSL 4/4,
+libzmq 12/12, zlib 3/3.

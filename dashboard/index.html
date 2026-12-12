@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QNX Forge — Verification Pipeline Dashboard</title><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}header{padding:20px;background:#1e293b}main{max-width:1000px;margin:auto;padding:20px}.card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px;margin:14px 0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #334155;padding:8px;text-align:left}th{cursor:pointer;background:#334155}button{background:#38bdf8;color:#082f49;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;margin:4px}pre{background:#020617;padding:12px;overflow:auto;white-space:pre-wrap;max-height:420px}.hidden{display:none}footer{padding:20px;color:#94a3b8;font-size:13px}</style></head><body><header><h1>QNX Forge — Verification Pipeline Dashboard</h1><p>build → boot → deploy → test → report · RESULTS.md (2026-12-11)</p></header><main><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><div class="card"><strong>libzmq third-party run</strong><br><span style="font-size:24px">PASS 12/12</span></div><div class="card"><strong>Negative control (broken twin)</strong><br><span style="font-size:24px">FAIL, exit 1</span></div><div class="card"><strong>PulseGuard re-run</strong><br><span style="font-size:24px">PASS 6 checks</span></div><div class="card"><strong>Demo-broken</strong><br><span style="font-size:24px">FAIL, exit 1</span></div></div><section class="card"><table><tr><th onclick="sortTable(this)">Project</th><th onclick="sortTable(this)">Verdict</th><th onclick="sortTable(this)">Exit</th><th onclick="sortTable(this)">Guest tests</th></tr><tr><td>qnx-watchdog</td><td>PASS</td><td>0</td><td>healthy-feeds, hang-miss-detected, status-table — all PASS (early run in RESULTS.md)</td></tr><tr><td>qnx-pulseguard</td><td>PASS</td><td>0</td><td>normal-72-exact, no-false-alarm — all PASS (early run)</td></tr><tr><td>demo-broken</td><td>FAIL</td><td>1</td><td>sanity-check PASS, intentional-failure FAIL — caught</td></tr><tr><td>qnx-zeromq/forge-project (upstream libzmq)</td><td>PASS</td><td>0</td><td>12/12 upstream tests PASS</td></tr><tr><td>qnx-zeromq/forge-project-broken</td><td>FAIL</td><td>1</td><td>12 PASS + test_stream_broken FAIL</td></tr><tr><td>qnx-pulseguard (re-run)</td><td>PASS</td><td>0</td><td>6 checks — all PASS</td></tr></table><p>Click a column header to sort.</p></section><section class="card"><h2>Real logs — tab switch &amp; terminal replay</h2><button onclick="showTab('libzmq',this)">libzmq forge report.json</button><button onclick="showTab('broken',this)">Broken twin report.json</button> <button onclick="replay()">▶ Replay first log</button><div id="libzmq" class="tabpane "><pre id="term">{
+  &quot;project&quot;: &quot;zmq-forge&quot;,
+  &quot;started&quot;: &quot;2026-12-11T03:44:25+0000&quot;,
+  &quot;stages&quot;: {
+    &quot;build&quot;: {
+      &quot;ok&quot;: true,
+      &quot;rc&quot;: 0,
+      &quot;seconds&quot;: 0.1,
+      &quot;log_tail&quot;: [
+        &quot;rm -rf build&quot;,
+        &quot;mkdir -p build&quot;,
+        &quot;cp ../guest/stage/test_pair_inproc ../guest/stage/test_reqrep_inproc ../guest/stage/test_inproc_connect ../guest/stage/test_pair_tcp ../guest/stage/test_reqrep_tcp ../guest/stage/test_stream ../guest/stage/test_pair_ipc ../guest/stage/test_reqrep_ipc ../guest/stage/test_hwm ../guest/stage/test_ctx_options ../guest/stage/test_term_endpoint ../guest/stage/test_proxy ../guest/stage/libzmq.so.5.2.5 ../guest/stage/libzmq.so.5 build/&quot;,
+        &quot;chmod +x build/test_pair_inproc build/test_reqrep_inproc build/test_inproc_connect build/test_pair_tcp build/test_reqrep_tcp build/test_stream build/test_pair_ipc build/test_reqrep_ipc build/test_hwm build/test_ctx_options build/test_term_endpoint build/test_proxy&quot;,
+        &quot;make: Leaving directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-zeromq/forge-project&#x27;&quot;
+      ],
+      &quot;artifacts&quot;: [
+        {
+          &quot;file&quot;: &quot;build/libzmq.so.5&quot;,
+          &quot;size&quot;: 1150456,
+          &quot;sha256&quot;: &quot;3510bc4f241ecfb4e94e75a8c95dfbf57588cf1a03589c89fb53ebfa48034796&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/libzmq.so.5.2.5&quot;,
+          &quot;size&quot;: 1150456,
+          &quot;sha256&quot;: &quot;3510bc4f241ecfb4e94e75a8c95dfbf57588cf1a03589c89fb53ebfa48034796&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_ctx_options&quot;,
+          &quot;size&quot;: 54592,
+          &quot;sha256&quot;: &quot;9e49dbdfb0034e44d9b6dd1959a5fa5dac373c7cefb4be4bc6114aedd2d5a7f6&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_hwm&quot;,
+          &quot;size&quot;: 54960,
+          &quot;sha256&quot;: &quot;2ccfae15236b400130ac902f0ff905b8cfdaf5283f8781bc102c6ae54070a0da&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_inproc_connect&quot;,
+          &quot;size&quot;: 58976,
+          &quot;sha256&quot;: &quot;c424903fa0a91193e6e68550bbe8caa94f37fd0e02e8f3bbeb79f580fc690d7d&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_pair_inproc&quot;,
+          &quot;size&quot;: 50056,
+          &quot;sha256&quot;: &quot;bc4e9a7cba5fbe601e1ef303ca9795e1fd3b2c719695791b5852dc475124d36e&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_pair_ipc&quot;,
+          &quot;size&quot;: 58592,
+          &quot;sha256&quot;: &quot;9dec90046a7c5d83aff0345e7a40f716710c125bb222e01e8da942fce918494a&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_pair_tcp&quot;,
+          &quot;size&quot;: 50024,
+          &quot;sha256&quot;: &quot;aed2fab43255478b8da5282c9fed02800e7491304e0d836fc419ce381008a047&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_proxy&quot;,
+          &quot;size&quot;: 62760,
+          &quot;sha256&quot;: &quot;d218d3b5591066ab6f07fce6cf19a56abf0c3a32dfdab3db74675c4a0e573c67&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_reqrep_inproc&quot;,
+          &quot;size&quot;: 49920,
+          &quot;sha256&quot;: &quot;924756c28d54a34b867efc0b582738e229f58b62e0c48e7957a9741ec962bb72&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_reqrep_ipc&quot;,
+          &quot;size&quot;: 58192,
+          &quot;sha256&quot;: &quot;868a878d81180bfe3fcec71a84792961dc23b0ace6a6af1bb8fb1fee37370a0e&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_reqrep_tcp&quot;,
+          &quot;size&quot;: 54592,
+          &quot;sha256&quot;: &quot;74097a19b65b2c0aced15e4afa418433f755d279d8d93515a71e2c73dce9bc04&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_stream&quot;,
+          &quot;size&quot;: 58440,
+          &quot;sha256&quot;: &quot;6d9c5159e9834905f83267df3895497a90baa3cad6dd45f9d8fb8adb8f8d9dab&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_term_endpoint&quot;,
+          &quot;size&quot;: 54360,
+          &quot;sha256&quot;: &quot;db6720d1f28847cc60d2c01e58115669cb4bdff1248cb8039a8bfa468c18a235&quot;
+        }
+      ]
+    },
+    &quot;boot&quot;: {
+      &quot;ok&quot;: true,
+      &quot;reused&quot;: true,
+      &quot;seconds&quot;: 0.0
+    },
+    &quot;deploy&quot;: {
+      &quot;ok&quot;: true,
+      &quot;files&quot;: [
+        &quot;build/libzmq.so.5&quot;,
+        &quot;build/libzmq.so.5.2.5&quot;,
+        &quot;build/test_ctx_options&quot;,
+        &quot;build/test_hwm&quot;,
+        &quot;build/test_inproc_connect&quot;,
+        &quot;build/test_pair_inproc&quot;,
+        &quot;build/test_pair_ipc&quot;,
+        &quot;build/test_pair_tcp&quot;,
+        &quot;build/test_proxy&quot;,
+        &quot;build/test_reqrep_inproc&quot;,
+      </pre></div><div id="broken" class="tabpane hidden"><pre id="brokenpre">{
+  &quot;project&quot;: &quot;zmq-forge-broken&quot;,
+  &quot;started&quot;: &quot;2026-12-11T03:45:24+0000&quot;,
+  &quot;stages&quot;: {
+    &quot;build&quot;: {
+      &quot;ok&quot;: true,
+      &quot;rc&quot;: 0,
+      &quot;seconds&quot;: 0.07,
+      &quot;log_tail&quot;: [
+        &quot;rm -rf build&quot;,
+        &quot;mkdir -p build&quot;,
+        &quot;cp ../guest/stage/test_pair_inproc ../guest/stage/test_reqrep_inproc ../guest/stage/test_inproc_connect ../guest/stage/test_pair_tcp ../guest/stage/test_reqrep_tcp ../guest/stage/test_stream ../guest/stage/test_pair_ipc ../guest/stage/test_reqrep_ipc ../guest/stage/test_hwm ../guest/stage/test_ctx_options ../guest/stage/test_term_endpoint ../guest/stage/test_proxy ../guest/stage/libzmq.so.5.2.5 ../guest/stage/libzmq.so.5 build/&quot;,
+        &quot;chmod +x build/test_pair_inproc build/test_reqrep_inproc build/test_inproc_connect build/test_pair_tcp build/test_reqrep_tcp build/test_stream build/test_pair_ipc build/test_reqrep_ipc build/test_hwm build/test_ctx_options build/test_term_endpoint build/test_proxy&quot;,
+        &quot;make: Leaving directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-zeromq/forge-project-broken&#x27;&quot;
+      ],
+      &quot;artifacts&quot;: [
+        {
+          &quot;file&quot;: &quot;build/libzmq.so.5&quot;,
+          &quot;size&quot;: 1150456,
+          &quot;sha256&quot;: &quot;3510bc4f241ecfb4e94e75a8c95dfbf57588cf1a03589c89fb53ebfa48034796&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/libzmq.so.5.2.5&quot;,
+          &quot;size&quot;: 1150456,
+          &quot;sha256&quot;: &quot;3510bc4f241ecfb4e94e75a8c95dfbf57588cf1a03589c89fb53ebfa48034796&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_ctx_options&quot;,
+          &quot;size&quot;: 54592,
+          &quot;sha256&quot;: &quot;9e49dbdfb0034e44d9b6dd1959a5fa5dac373c7cefb4be4bc6114aedd2d5a7f6&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_hwm&quot;,
+          &quot;size&quot;: 54960,
+          &quot;sha256&quot;: &quot;2ccfae15236b400130ac902f0ff905b8cfdaf5283f8781bc102c6ae54070a0da&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_inproc_connect&quot;,
+          &quot;size&quot;: 58976,
+          &quot;sha256&quot;: &quot;c424903fa0a91193e6e68550bbe8caa94f37fd0e02e8f3bbeb79f580fc690d7d&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_pair_inproc&quot;,
+          &quot;size&quot;: 50056,
+          &quot;sha256&quot;: &quot;bc4e9a7cba5fbe601e1ef303ca9795e1fd3b2c719695791b5852dc475124d36e&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_pair_ipc&quot;,
+          &quot;size&quot;: 58592,
+          &quot;sha256&quot;: &quot;9dec90046a7c5d83aff0345e7a40f716710c125bb222e01e8da942fce918494a&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_pair_tcp&quot;,
+          &quot;size&quot;: 50024,
+          &quot;sha256&quot;: &quot;aed2fab43255478b8da5282c9fed02800e7491304e0d836fc419ce381008a047&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_proxy&quot;,
+          &quot;size&quot;: 62760,
+          &quot;sha256&quot;: &quot;d218d3b5591066ab6f07fce6cf19a56abf0c3a32dfdab3db74675c4a0e573c67&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_reqrep_inproc&quot;,
+          &quot;size&quot;: 49920,
+          &quot;sha256&quot;: &quot;924756c28d54a34b867efc0b582738e229f58b62e0c48e7957a9741ec962bb72&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_reqrep_ipc&quot;,
+          &quot;size&quot;: 58192,
+          &quot;sha256&quot;: &quot;868a878d81180bfe3fcec71a84792961dc23b0ace6a6af1bb8fb1fee37370a0e&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_reqrep_tcp&quot;,
+          &quot;size&quot;: 54592,
+          &quot;sha256&quot;: &quot;74097a19b65b2c0aced15e4afa418433f755d279d8d93515a71e2c73dce9bc04&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_stream&quot;,
+          &quot;size&quot;: 58440,
+          &quot;sha256&quot;: &quot;6d9c5159e9834905f83267df3895497a90baa3cad6dd45f9d8fb8adb8f8d9dab&quot;
+        },
+        {
+          &quot;file&quot;: &quot;build/test_term_endpoint&quot;,
+          &quot;size&quot;: 54360,
+          &quot;sha256&quot;: &quot;db6720d1f28847cc60d2c01e58115669cb4bdff1248cb8039a8bfa468c18a235&quot;
+        }
+      ]
+    },
+    &quot;boot&quot;: {
+      &quot;ok&quot;: true,
+      &quot;reused&quot;: true,
+      &quot;seconds&quot;: 0.01
+    },
+    &quot;deploy&quot;: {
+      &quot;ok&quot;: true,
+      &quot;files&quot;: [
+        &quot;build/libzmq.so.5&quot;,
+        &quot;build/libzmq.so.5.2.5&quot;,
+        &quot;build/test_ctx_options&quot;,
+        &quot;build/test_hwm&quot;,
+        &quot;build/test_inproc_connect&quot;,
+        &quot;build/test_pair_inproc&quot;,
+        &quot;build/test_pair_ipc&quot;,
+        &quot;build/test_pair_tcp&quot;,
+        &quot;build/test_proxy&quot;,
+        &quot;build/test_reqrep</pre></div></section></main><section class="card"><h2>Brush-up wave — 2026-12-12 (guest-measured)</h2><ul>
+<li><b>Third-party verification grew from 1 project to 3</b>: libzmq 4.3.5 (<b>12/12 PASS</b>, re-verified against the wave-3 library), <b>BearSSL 0.6</b> (<b>4/4 PASS</b>: testx509 53 cases, mutual TLS, testcrypto subset), <b>zlib 1.3.1</b> (<b>3/3 PASS</b>: upstream example suite + minigzip round-trip; pristine tarball, SHA-256 recorded).</li>
+<li>Negative controls re-verified: demo-broken fails on its intentional-failure check; the corrupted libzmq twin is caught (test_stream_broken FAIL, other 12 PASS).</li>
+<li>Every Forge run now also emits a self-contained <b>report.html</b> (judge-browsable) alongside report.json / REPORT.md.</li>
+<li>All five QNX entries re-verified in this wave: PulseGuard 9/9, CellGuard 14/14, WatchdogMgr 10/10, BearSSL 4/4, libzmq 12/12 — all PASS.</li>
+</ul><p>Sources: */forge-report/report.json across the portfolio; THIRD-PARTY-CANDIDATES.md; third-party/SHA256SUMS.</p></section><footer>Data sources: RESULTS.md; README.md; ../qnx-zeromq/forge-project/forge-report/report.json; ../qnx-zeromq/forge-project-broken/forge-report/report.json; demo-broken/forge-report/report.json — All numbers transcribed from these files only; no estimated values. Generated as a single offline HTML file (no CDN / external fonts).</footer><script>function showTab(id,btn){document.querySelectorAll('.tabpane').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function sortTable(t){let tb=t.parentElement,rows=[...tb.querySelectorAll('tr')].slice(1);let i=[...t.parentElement.children].indexOf(t);let asc=t.dataset.a!='1';t.dataset.a=asc?'1':'0';rows.sort((a,b)=>{let x=a.children[i].innerText,y=b.children[i].innerText;let nx=parseFloat(x),ny=parseFloat(y);return (!isNaN(nx)&&!isNaN(ny)?nx-ny:x.localeCompare(y))*(asc?1:-1)});rows.forEach(r=>tb.appendChild(r));}
+let timer=null;function replay(){let el=document.getElementById('term');let txt=el.dataset.full||el.textContent;el.dataset.full=txt;el.textContent='';let i=0;clearInterval(timer);timer=setInterval(()=>{el.textContent=txt.slice(0,i+=220);el.scrollTop=el.scrollHeight;if(i>=txt.length)clearInterval(timer)},30);}
+</script></body></html>

@@ -1,0 +1,19 @@
+{
+  "project": "qnx-forge",
+  "started": "2026-12-11T20:46:13+0000",
+  "stages": {
+    "build": {
+      "ok": false,
+      "rc": 2,
+      "seconds": 0.02,
+      "log_tail": [
+        "make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-forge'",
+        "make: *** No targets specified and no makefile found.  Stop.",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-forge'"
+      ],
+      "artifacts": []
+    }
+  },
+  "verdict": "FAIL",
+  "note": "build failed"
+}

@@ -1,0 +1,52 @@
+{
+  "project": "demo-broken",
+  "started": "2026-12-11T20:46:13+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 0.01,
+      "log_tail": [
+        "make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-forge/demo-broken'",
+        "demo-broken: nothing to build",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-forge/demo-broken'"
+      ],
+      "artifacts": []
+    },
+    "boot": {
+      "ok": true,
+      "reused": true,
+      "seconds": 0.01
+    },
+    "deploy": {
+      "ok": true,
+      "files": [
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": false,
+      "seconds": 0.09,
+      "results": [
+        {
+          "name": "sanity-check",
+          "result": "PASS"
+        },
+        {
+          "name": "intentional-failure",
+          "result": "FAIL"
+        }
+      ],
+      "transcript_tail": [
+        "# echo \"FORGE-BEGIN-\"\"TEST\"; cd /data/demo-broken && sh guest-test.sh; echo \"FORGE-END-\"\"TEST\" rc=$?",
+        "",
+        "FORGE-BEGIN-TEST",
+        "FORGE-RESULT: PASS sanity-check",
+        "FORGE-RESULT: FAIL intentional-failure",
+        "FORGE-END-TEST rc=0"
+      ]
+    }
+  },
+  "verdict": "FAIL",
+  "note": "see stages"
+}
