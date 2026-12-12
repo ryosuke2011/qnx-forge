@@ -96,3 +96,33 @@ from an existing report without a guest run.
 PulseGuard 9/9, CellGuard BMS 14/14, WatchdogMgr 10/10
 (swarm raised to 64 clients, chaos soak 180 s), BearSSL 4/4,
 libzmq 12/12, zlib 3/3.
+
+## Wave 3 (2026-12-13): the evidence, indexed (documentation only)
+
+No new guest runs in this wave. What changed is reachability
+of the existing evidence - the final audit's remaining Forge
+deduction was that the portfolio claim ("Forge produced every
+entry's report") was prose, with no per-report links from
+Forge itself:
+
+- README's "Verified" section is now an evidence index: one
+  row per verified project (the five portfolio entries, the
+  three third-party codebases, both negative controls), each
+  linking the committed report.html (browser-rendered) and
+  report.json in the project's own repository. All links were
+  checked: seven of eight resolve; the exception was BearSSL,
+  whose report existed only in the local BearSSL tree (the
+  public bearssl-qnx repo carries no forge-report/ directory,
+  so the BearSSL Devpost page's own "Forge report" link
+  currently 404s). The BearSSL report is therefore now also
+  committed here, under third-party/bearssl-forge/, next to
+  zlib's, and the index links that copy.
+- README gained a pipeline diagram (host stages vs. guest
+  stages, from DESIGN.md's architecture).
+- dashboard/index.html was refreshed from the 2026-12-11
+  first-run numbers to the 2026-12-12 re-verification numbers
+  (PulseGuard 9/9, CellGuard 14/14, WatchdogMgr 10/10,
+  BearSSL 4/4, zlib 3/3) and is linked from the README.
+- Unchanged, stated plainly: external adoption is still zero;
+  the third-party rows are libraries Forge verified, not
+  users of Forge.
