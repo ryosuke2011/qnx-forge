@@ -1,0 +1,151 @@
+{
+  "project": "sqlite-forge",
+  "started": "2026-12-13T11:56:25+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 0.13,
+      "log_tail": [
+        "make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/sqlite-forge'",
+        "make: Nothing to be done for 'all'.",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/sqlite-forge'"
+      ],
+      "artifacts": [
+        {
+          "file": "build/libsqlite3.a",
+          "size": 2115202,
+          "sha256": "b83faefd1b6abe9b01037ae16c1efed105e81b35d24dc60d6e991b83b3198aec"
+        },
+        {
+          "file": "build/sqlite3",
+          "size": 2031256,
+          "sha256": "7a248ee833d09dd1dbf48f7ab31299659437c602f4c652ed41f43ecd026c38f2"
+        }
+      ]
+    },
+    "boot": {
+      "ok": true,
+      "reused": true,
+      "seconds": 0.83,
+      "probe_seconds": 0.83
+    },
+    "deploy": {
+      "ok": true,
+      "files": [
+        "build/libsqlite3.a",
+        "build/sqlite3",
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": true,
+      "seconds": 6.48,
+      "results": [
+        {
+          "name": "sqlite-version-banner",
+          "result": "PASS"
+        },
+        {
+          "name": "recipe-compile-options",
+          "result": "PASS"
+        },
+        {
+          "name": "ddl-dml-roundtrip",
+          "result": "PASS"
+        },
+        {
+          "name": "join-aggregate",
+          "result": "PASS"
+        },
+        {
+          "name": "transaction-commit-rollback",
+          "result": "PASS"
+        },
+        {
+          "name": "savepoint-partial-rollback",
+          "result": "PASS"
+        },
+        {
+          "name": "index-search-plan",
+          "result": "PASS"
+        },
+        {
+          "name": "trigger-fires",
+          "result": "PASS"
+        },
+        {
+          "name": "view-over-cte",
+          "result": "PASS"
+        },
+        {
+          "name": "window-functions",
+          "result": "PASS"
+        },
+        {
+          "name": "upsert-on-conflict",
+          "result": "PASS"
+        },
+        {
+          "name": "foreign-key-enforced",
+          "result": "PASS"
+        },
+        {
+          "name": "check-constraint-enforced",
+          "result": "PASS"
+        },
+        {
+          "name": "generated-column",
+          "result": "PASS"
+        },
+        {
+          "name": "json-functions",
+          "result": "PASS"
+        },
+        {
+          "name": "fts5-match",
+          "result": "PASS"
+        },
+        {
+          "name": "rtree-range-query",
+          "result": "PASS"
+        },
+        {
+          "name": "string-math-functions",
+          "result": "PASS"
+        },
+        {
+          "name": "dbstat-vtab",
+          "result": "PASS"
+        },
+        {
+          "name": "soundex-function",
+          "result": "PASS"
+        },
+        {
+          "name": "wal-journal-mode",
+          "result": "PASS"
+        }
+      ],
+      "transcript_tail": [
+        "FORGE-RESULT: PASS trigger-fires",
+        "FORGE-RESULT: PASS view-over-cte",
+        "FORGE-RESULT: PASS window-functions",
+        "FORGE-RESULT: PASS upsert-on-conflict",
+        "FORGE-RESULT: PASS foreign-key-enforced",
+        "FORGE-RESULT: PASS check-constraint-enforced",
+        "FORGE-RESULT: PASS generated-column",
+        "FORGE-RESULT: PASS json-functions",
+        "FORGE-RESULT: PASS fts5-match",
+        "FORGE-RESULT: PASS rtree-range-query",
+        "FORGE-RESULT: PASS string-math-functions",
+        "FORGE-RESULT: PASS dbstat-vtab",
+        "FORGE-RESULT: PASS soundex-function",
+        "FORGE-RESULT: PASS wal-journal-mode",
+        "FORGE-END-TEST rc=0"
+      ]
+    }
+  },
+  "verdict": "PASS",
+  "note": "all stages passed"
+}

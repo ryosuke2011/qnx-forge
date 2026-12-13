@@ -189,3 +189,57 @@ released after. Full transcript: CODELAB-RUN-2026-12-13.log.
   on its first run — exit 0, `myproj-hello` PASS.
 - Defects found: none. No Forge code changes were needed;
   every checkpoint in the codelab matched as written.
+
+## Wave 6 (2026-12-13): SQLite 3.50.0 — a fourth third-party codebase
+
+Target selection: the final6 audit named breadth as the
+remaining tie-breaker against the category leader. SQLite was
+the first-choice candidate: the official QNX port recipe
+already exists (qnx-ports/build-files, `ports/sqlite`), pinned
+to 3.50.0, and the recipe's own published test evidence is
+fuzz-only (`test.result`: fuzzcheck 46,391 tests / 0 errors,
+sessionfuzz 339 cases / 0 crashes) — no deterministic
+functional verification of the ported build. Full rationale
+and scope cut: `third-party/sqlite-forge/README.md`.
+
+- Build: official amalgamation (sqlite.org,
+  sqlite-amalgamation-3500000.zip, sha256 in
+  `third-party/SHA256SUMS`) compiled with the recipe's define
+  set verbatim from `ports/sqlite/common.mk`, plus
+  `SQLITE_ENABLE_PREUPDATE_HOOK` (upstream configure enables
+  it automatically with `--enable-session`; without it the
+  session code does not compile — found by a failed link of
+  the shell on the first host build). Artifacts:
+  `build/sqlite3`, `build/libsqlite3.a`, SHA-256-pinned in
+  the report.
+- Test: 21 named checks through the upstream shell in the
+  guest (version banner; recipe compile options read back via
+  `PRAGMA compile_options`; DDL/DML; JOIN+aggregate; COMMIT/
+  ROLLBACK; savepoint; index plan; trigger; view over CTE;
+  window functions; UPSERT; FK and CHECK enforcement; generated
+  column; JSON; FTS5; RTREE; string/math; DBSTAT; SOUNDEX;
+  WAL). Expected values were reproduced beforehand with the
+  host's independent sqlite3 (3.45.1) running the identical
+  SQL. **Verdict: PASS, 21/21.** Raw transcript:
+  `third-party/sqlite-forge/guest-run-2026-12-13.log`;
+  report in `third-party/sqlite-forge/forge-report/`.
+- Harness bug found and fixed on the way (ours, not
+  SQLite's): the first Forge run scored 20/21 because the
+  compile-options check queried the table-valued
+  `pragma_compile_options` by a column name it does not expose
+  to a named SELECT (the identical query fails the same way on
+  the host build). The check now greps the `PRAGMA
+  compile_options;` output for the recipe's six defining
+  lines; the guest's actual option list was inspected and
+  matches the recipe set in full.
+- Not run, deliberately: upstream's Tcl suite (needs a
+  testfixture/Tcl build for the target; the recipe does not
+  run it either) and fuzzcheck (needs the source tree's fuzz
+  corpus; the recipe's published fuzz result stands).
+- Environment incidents during this run, for the record: the
+  guest lock was held by a parallel task for ~15 minutes
+  (waited, per protocol); the QEMU binary had vanished again
+  (VM replacement) and was restored by installing
+  qemu-system-x86 8.2.2 via apt using a private state
+  directory, because the shared apt update was stuck and /tmp
+  (512 MiB tmpfs) filled during a first attempt.

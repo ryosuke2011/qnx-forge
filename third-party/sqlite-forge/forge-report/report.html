@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QNX Forge report - sqlite-forge</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 2em auto; max-width: 960px; padding: 0 1em; color: #1a1a1a; }
+h1 { font-size: 1.5em; margin-bottom: 0.2em; }
+h2 { font-size: 1.15em; margin-top: 1.6em; border-bottom: 2px solid #ddd; padding-bottom: 0.2em; }
+table { border-collapse: collapse; width: 100%; margin: 0.6em 0; }
+th, td { border: 1px solid #ccc; padding: 0.35em 0.6em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; word-break: break-all; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 0.7em; overflow-x: auto; font-size: 0.85em; }
+.badge { display: inline-block; padding: 0.15em 0.7em; border-radius: 0.8em; color: #fff; font-weight: bold; }
+.pass { background: #1a7f37; } .fail { background: #cf222e; }
+.chip { display: inline-block; min-width: 3.2em; text-align: center; padding: 0.05em 0.4em; border-radius: 0.3em; color: #fff; font-weight: bold; font-size: 0.85em; }
+.meta { color: #555; }
+</style></head><body>
+<h1>QNX Forge report - sqlite-forge</h1>
+<p><span class="badge pass">PASS</span> all stages passed</p>
+<p class="meta">Started: 2026-12-13T11:56:25+0000</p>
+<h2>Stages</h2><table><tr><th>Stage</th><th>Status</th><th>Seconds</th><th>Details</th></tr>
+<tr><td>build</td><td><span class="chip pass">OK</span></td><td>0.13</td><td>rc=0</td></tr>
+<tr><td>boot</td><td><span class="chip pass">OK</span></td><td>0.83</td><td>guest reused, fetch-ready probe 0.83 s</td></tr>
+<tr><td>deploy</td><td><span class="chip pass">OK</span></td><td>-</td><td>3 files deployed</td></tr>
+<tr><td>test</td><td><span class="chip pass">OK</span></td><td>6.48</td><td></td></tr>
+</table>
+<h2>Guest test results (21/21 PASS)</h2>
+<table><tr><th>Result</th><th>Test</th></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>sqlite-version-banner</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>recipe-compile-options</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>ddl-dml-roundtrip</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>join-aggregate</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>transaction-commit-rollback</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>savepoint-partial-rollback</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>index-search-plan</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>trigger-fires</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>view-over-cte</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>window-functions</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>upsert-on-conflict</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>foreign-key-enforced</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>check-constraint-enforced</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>generated-column</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>json-functions</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>fts5-match</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>rtree-range-query</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>string-math-functions</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>dbstat-vtab</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>soundex-function</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>wal-journal-mode</td></tr>
+</table>
+<h2>Artifacts (2)</h2>
+<table><tr><th>File</th><th>Size</th><th>SHA-256</th></tr>
+<tr><td>build/libsqlite3.a</td><td>2.0 MiB (2115202 B)</td><td class="mono">b83faefd1b6abe9b01037ae16c1efed105e81b35d24dc60d6e991b83b3198aec</td></tr>
+<tr><td>build/sqlite3</td><td>1.9 MiB (2031256 B)</td><td class="mono">7a248ee833d09dd1dbf48f7ab31299659437c602f4c652ed41f43ecd026c38f2</td></tr>
+</table>
+<h2>Deployed files</h2><ul>
+<li>build/libsqlite3.a</li>
+<li>build/sqlite3</li>
+<li>guest-test.sh</li>
+</ul>
+<h2>Build log (tail)</h2><pre>make: Entering directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/sqlite-forge&#x27;
+make: Nothing to be done for &#x27;all&#x27;.
+make: Leaving directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/sqlite-forge&#x27;</pre>
+<h2>Guest test transcript (tail)</h2><pre>FORGE-RESULT: PASS trigger-fires
+FORGE-RESULT: PASS view-over-cte
+FORGE-RESULT: PASS window-functions
+FORGE-RESULT: PASS upsert-on-conflict
+FORGE-RESULT: PASS foreign-key-enforced
+FORGE-RESULT: PASS check-constraint-enforced
+FORGE-RESULT: PASS generated-column
+FORGE-RESULT: PASS json-functions
+FORGE-RESULT: PASS fts5-match
+FORGE-RESULT: PASS rtree-range-query
+FORGE-RESULT: PASS string-math-functions
+FORGE-RESULT: PASS dbstat-vtab
+FORGE-RESULT: PASS soundex-function
+FORGE-RESULT: PASS wal-journal-mode
+FORGE-END-TEST rc=0</pre>
+<p class="meta">Generated by QNX Forge (qnxforge.py). Hashes and sizes are those recorded in report.json for the artifacts that were deployed to the guest.</p>
+</body></html>

@@ -1,0 +1,24 @@
+echo "FORGE-BEGIN-""FULL"; cd /data/sqlite-forge && sh guest-test.sh; echo "FORGE-END-""FULL" rc=$?
+FORGE-BEGIN-FULL
+FORGE-RESULT: PASS sqlite-version-banner
+FORGE-RESULT: PASS recipe-compile-options
+FORGE-RESULT: PASS ddl-dml-roundtrip
+FORGE-RESULT: PASS join-aggregate
+FORGE-RESULT: PASS transaction-commit-rollback
+FORGE-RESULT: PASS savepoint-partial-rollback
+FORGE-RESULT: PASS index-search-plan
+FORGE-RESULT: PASS trigger-fires
+FORGE-RESULT: PASS view-over-cte
+FORGE-RESULT: PASS window-functions
+FORGE-RESULT: PASS upsert-on-conflict
+FORGE-RESULT: PASS foreign-key-enforced
+FORGE-RESULT: PASS check-constraint-enforced
+FORGE-RESULT: PASS generated-column
+FORGE-RESULT: PASS json-functions
+FORGE-RESULT: PASS fts5-match
+FORGE-RESULT: PASS rtree-range-query
+FORGE-RESULT: PASS string-math-functions
+FORGE-RESULT: PASS dbstat-vtab
+FORGE-RESULT: PASS soundex-function
+FORGE-RESULT: PASS wal-journal-mode
+FORGE-END-FULL rc=0
