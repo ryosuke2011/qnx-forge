@@ -13,7 +13,7 @@ A JSON + Markdown + HTML report is written to <project>/forge-report/.
 With --html-only, report.html is regenerated from the existing
 forge-report/report.json (no build, no guest) and the command exits.
 """
-import argparse, hashlib, json, os, re, socket, subprocess, sys, time
+import argparse, hashlib, json, os, re, socket, subprocess, sys, tempfile, time
 from html import escape as _esc
 
 SERIAL_SOCK = "/tmp/qnx-serial.sock"
@@ -89,25 +89,86 @@ def guest_running():
     except Exception:
         return False
 
-def stage_boot(vm_dir):
+def probe_fetch_ready(port, timeout=90):
+    """Functional readiness probe: the guest must fetch a probe file
+    from a host HTTP server over the exact path deploy uses
+    (guest curl -> http://10.0.2.2:<port>/...). Returns the seconds
+    until the first successful fetch, or None on timeout.
+
+    A shell prompt is NOT deploy readiness: on this guest image the
+    prompt precedes a working fetch by roughly 30 s (measured
+    2026-12-13, AB-COMPARISON.md), and a prompt-only boot probe let
+    a cold-start run race its own deploy and fail. The probe server
+    is temporary and is shut down before returning, so the caller's
+    own server can bind the same port afterwards."""
     t0 = time.time()
-    if guest_running():
-        return {"ok": True, "reused": True, "seconds": round(time.time() - t0, 2)}
-    qemu = ("qemu-system-x86_64 -m 1G -smp 2 -cpu max -kernel output/ifs.bin "
-            "-drive file=output/disk-qemu.vmdk,if=ide,id=drv0 "
-            "-netdev user,id=net0,hostfwd=tcp::2222-:22 "
-            "-device virtio-net-pci,netdev=net0 "
-            "-object rng-random,filename=/dev/urandom,id=rng0 "
-            "-device virtio-rng-pci,rng=rng0 -display none "
-            f"-serial unix:{SERIAL_SOCK},server,nowait -monitor none -daemonize")
-    r = subprocess.run(qemu, shell=True, cwd=vm_dir, capture_output=True, text=True)
-    if r.returncode != 0:
-        return {"ok": False, "error": r.stderr.strip()[-300:]}
-    for _ in range(30):
-        if guest_running():
-            return {"ok": True, "reused": False, "seconds": round(time.time() - t0, 2)}
-        time.sleep(3)
-    return {"ok": False, "error": "guest did not reach a shell prompt in 90 s"}
+    with tempfile.TemporaryDirectory() as td:
+        with open(os.path.join(td, "forge-probe.txt"), "w") as f:
+            f.write("FORGE-PROBE-OK\n")
+        server = subprocess.Popen(
+            [sys.executable, "-m", "http.server", str(port),
+             "--bind", "0.0.0.0"],
+            cwd=td, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            time.sleep(0.5)
+            if server.poll() is not None:
+                return None
+            con = Console()
+            try:
+                con.s.sendall(b"\n")
+                con.read_until("#", 15)
+                while time.time() - t0 < timeout:
+                    try:
+                        out = con.cmd(
+                            f"curl -s --max-time 5 "
+                            f"http://10.0.2.2:{port}/forge-probe.txt",
+                            "PROBE", timeout=20)
+                        if "FORGE-PROBE-OK" in out:
+                            return round(time.time() - t0, 2)
+                    except Exception:
+                        pass
+                    time.sleep(3)
+                return None
+            finally:
+                con.s.close()
+        finally:
+            server.terminate()
+
+def stage_boot(vm_dir, port=8901):
+    t0 = time.time()
+    reused = guest_running()
+    if not reused:
+        qemu = ("qemu-system-x86_64 -m 1G -smp 2 -cpu max -kernel output/ifs.bin "
+                "-drive file=output/disk-qemu.vmdk,if=ide,id=drv0 "
+                "-netdev user,id=net0,hostfwd=tcp::2222-:22 "
+                "-device virtio-net-pci,netdev=net0 "
+                "-object rng-random,filename=/dev/urandom,id=rng0 "
+                "-device virtio-rng-pci,rng=rng0 -display none "
+                f"-serial unix:{SERIAL_SOCK},server,nowait -monitor none -daemonize")
+        r = subprocess.run(qemu, shell=True, cwd=vm_dir, capture_output=True, text=True)
+        if r.returncode != 0:
+            return {"ok": False, "error": r.stderr.strip()[-300:]}
+        prompt = False
+        for _ in range(30):
+            if guest_running():
+                prompt = True
+                break
+            time.sleep(3)
+        if not prompt:
+            return {"ok": False, "error": "guest did not reach a shell prompt in 90 s"}
+    # Prompt is not readiness (see probe_fetch_ready): a guest that
+    # was booted moments ago -- by this run, or by a previous one
+    # whose boot this run is reusing -- can answer the console long
+    # before it can fetch. Probe the deploy path itself, in both
+    # the fresh-boot and the reused cases.
+    probe = probe_fetch_ready(port, timeout=90)
+    if probe is None:
+        return {"ok": False, "reused": reused,
+                "error": "guest shell responded but an HTTP fetch from "
+                         "the host did not succeed within 90 s; a shell "
+                         "prompt is not deploy readiness"}
+    return {"ok": True, "reused": reused,
+            "seconds": round(time.time() - t0, 2), "probe_seconds": probe}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -134,7 +195,7 @@ def main():
     if not b["ok"]:
         return finish(report, project, False, "build failed")
 
-    bt = stage_boot(a.vm_dir)
+    bt = stage_boot(a.vm_dir, a.port)
     report["stages"]["boot"] = bt
     if not bt["ok"]:
         return finish(report, project, False, "boot failed")
@@ -241,6 +302,8 @@ def render_html(report):
             det.append(f"rc={data['rc']}")
         if "reused" in data:
             det.append("guest reused" if data["reused"] else "guest booted")
+        if "probe_seconds" in data:
+            det.append(f"fetch-ready probe {data['probe_seconds']} s")
         if "files" in data:
             det.append(f"{len(data['files'])} files deployed")
         if "error" in data:

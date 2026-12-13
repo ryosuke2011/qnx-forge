@@ -164,3 +164,54 @@ Environment note: the QEMU binary was absent from this host at
 the start of the session (the VM had been replaced);
 `qemu-system-x86` 8.2.2 was installed via apt to restore the
 toolchain before any of the runs above.
+
+## Follow-up (same day): the cold-start defect, fixed and re-measured
+
+The defect recorded above — Forge's prompt-only boot probe racing
+its own deploy on a cold guest — has been fixed in `qnxforge.py`,
+and the cold run re-measured.
+
+**Diagnosis.** `stage_boot` accepted a shell prompt as readiness.
+On this guest image the prompt precedes a working HTTP fetch by
+roughly 30 s (readiness table above: fetch first OK at 38.2 s),
+so the cold run declared boot OK at 7.3 s, the deploy's fetches
+were refused, and the run failed with no test executed (exit 1,
+21.7 s). The same lag also bit a *reused* guest in the warm
+attempt 1 above: reuse only proves the console answers, not that
+the guest can fetch.
+
+**Fix.** `stage_boot` now follows the prompt check with a
+functional probe over the deploy path itself
+(`probe_fetch_ready`): Forge serves a probe file from a temporary
+host HTTP server on the run's own port and has the guest fetch it
+with `curl http://10.0.2.2:<port>/forge-probe.txt`, polling every
+few seconds for up to 90 s. Boot is OK only when a fetch actually
+succeeds. The probe runs for both fresh boots and reused guests,
+and the temporary server is shut down before the deploy stage
+binds the port. Nothing else changed: the deploy gate and the
+verdict rule are untouched.
+
+**After — cold guest, clean build, re-measured.** Guest stopped
+first, `make clean` first, same command as section B:
+
+| Stage | Result |
+|---|---|
+| build | OK, 4.00 s |
+| boot | OK, 16.25 s — of which the fetch-ready probe took 14.75 s, polling through refused fetches until one succeeded |
+| deploy | OK, 4 files |
+| test | 3/3 PASS, 0.58 s |
+| **verdict** | **PASS, exit 0, wall 23.3 s** |
+
+(`ab-comparison/forge-zlib-cold-fixed-report.json`.) On this
+boot the guest became fetch-ready sooner than the 38.2 s worst
+case in the readiness table; the point of the probe is that it
+waits for the fetch itself, however long a given boot takes,
+instead of trusting the prompt.
+
+**Warm regression check.** Guest fully warm, clean build first:
+PASS, exit 0, wall 7.45 s; boot reused with the probe succeeding
+on its first attempt (0.86 s), build 3.53 s, test 3/3 PASS in
+0.47 s (`forge-zlib-warm-fixed-report.json`). Stage times in
+this session ran faster than in the morning's session (host load
+differs); the verdict behaviour is what the fix had to preserve
+on warm — and did — and repair on cold — and did.
