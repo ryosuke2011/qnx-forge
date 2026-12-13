@@ -1,0 +1,10 @@
+build	3767	rc=0
+inspect	9	rc=0
+boot	4501	rc=0
+start-http	1031	rc=0
+guest-mkdir	290	rc=0
+guest-deploy	804	rc=7
+guest-chmod	531	rc=0
+guest-test	1209	rc=0
+collect	11	rc=0
+stop-http	6	rc=0

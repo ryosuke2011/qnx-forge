@@ -1,0 +1,63 @@
+{
+  "project": "zlib-forge",
+  "started": "2026-12-13T09:09:55+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 11.78,
+      "log_tail": [
+        "qcc -Vgcc_ntox86_64 -A build/libz.a build/obj/adler32.o build/obj/compress.o build/obj/crc32.o build/obj/deflate.o build/obj/infback.o build/obj/inffast.o build/obj/inflate.o build/obj/inftrees.o build/obj/trees.o build/obj/uncompr.o build/obj/zutil.o build/obj/gzclose.o build/obj/gzlib.o build/obj/gzread.o build/obj/gzwrite.o",
+        "/home/hatch/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ar: creating build/libz.a",
+        "qcc -Vgcc_ntox86_64 -O2 -I../zlib -o build/example ../zlib/test/example.c build/libz.a",
+        "qcc -Vgcc_ntox86_64 -O2 -I../zlib -o build/minigzip ../zlib/test/minigzip.c build/libz.a",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge'"
+      ],
+      "artifacts": [
+        {
+          "file": "build/example",
+          "size": 97952,
+          "sha256": "53a2ed266a2fb9d9afafdae8360e2b80f3f796b168d280631484280f2966baf9"
+        },
+        {
+          "file": "build/libz.a",
+          "size": 128332,
+          "sha256": "4a55af3fff7415e60adf64115a22c63f1cadb0dd51c704f670ebd69bdb2d81e0"
+        },
+        {
+          "file": "build/minigzip",
+          "size": 93960,
+          "sha256": "41d5edd704c77dc8d8af39670448753d2776e9c25c7e91ba3eb49f514acbbe59"
+        }
+      ]
+    },
+    "boot": {
+      "ok": true,
+      "reused": false,
+      "seconds": 7.3
+    },
+    "deploy": {
+      "ok": false,
+      "files": [
+        "build/example",
+        "build/libz.a",
+        "build/minigzip",
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": false,
+      "seconds": 0.1,
+      "results": [],
+      "transcript_tail": [
+        "# echo \"FORGE-BEGIN-\"\"TEST\"; cd /data/zlib-forge && sh guest-test.sh; echo \"FORGE-END-\"\"TEST\" rc=$?",
+        "",
+        "FORGE-BEGIN-TEST",
+        "ksh: cd: /data/zlib-forge - No such file or directory",
+        "FORGE-END-TEST rc=1"
+      ]
+    }
+  },
+  "verdict": "FAIL",
+  "note": "see stages"
+}

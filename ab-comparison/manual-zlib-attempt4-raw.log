@@ -1,0 +1,95 @@
+
+===== STEP build : bash -c . /home/hatch/qnx800/qnxsdp-env.sh >/dev/null 2>&1 && make -C /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge
+make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge'
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/adler32.c -o build/obj/adler32.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/compress.c -o build/obj/compress.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/crc32.c -o build/obj/crc32.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/deflate.c -o build/obj/deflate.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/infback.c -o build/obj/infback.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/inffast.c -o build/obj/inffast.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/inflate.c -o build/obj/inflate.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/inftrees.c -o build/obj/inftrees.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/trees.c -o build/obj/trees.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/uncompr.c -o build/obj/uncompr.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/zutil.c -o build/obj/zutil.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/gzclose.c -o build/obj/gzclose.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/gzlib.c -o build/obj/gzlib.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/gzread.c -o build/obj/gzread.o
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -c ../zlib/gzwrite.c -o build/obj/gzwrite.o
+qcc -Vgcc_ntox86_64 -A build/libz.a build/obj/adler32.o build/obj/compress.o build/obj/crc32.o build/obj/deflate.o build/obj/infback.o build/obj/inffast.o build/obj/inflate.o build/obj/inftrees.o build/obj/trees.o build/obj/uncompr.o build/obj/zutil.o build/obj/gzclose.o build/obj/gzlib.o build/obj/gzread.o build/obj/gzwrite.o
+/home/hatch/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ar: creating build/libz.a
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -o build/example ../zlib/test/example.c build/libz.a
+qcc -Vgcc_ntox86_64 -O2 -I../zlib -o build/minigzip ../zlib/test/minigzip.c build/libz.a
+make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge'
+
+===== STEP inspect : bash -c ls -l /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build && sha256sum /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build/example /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build/libz.a /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build/minigzip
+total 316
+-rwxrwx--- 1 root nogroup  97952 Dec 13 09:05 example
+-rw-rw---- 1 root nogroup 128332 Dec 13 09:05 libz.a
+-rwxrwx--- 1 root nogroup  93960 Dec 13 09:05 minigzip
+drwxrws--- 1 root nogroup    256 Dec 13 09:05 obj
+53a2ed266a2fb9d9afafdae8360e2b80f3f796b168d280631484280f2966baf9  /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build/example
+86c55ffe4a70697960f17ed5682847ff2a6f878b5f8ca84551e80829c417bb85  /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build/libz.a
+41d5edd704c77dc8d8af39670448753d2776e9c25c7e91ba3eb49f514acbbe59  /home/hatch/workspace/hackathon-relate/qnx-forge/third-party/zlib-forge/build/minigzip
+
+===== STEP start-http : http_fn
+host http server answers: 200
+
+===== STEP boot : boot_fn
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# P---> Mounting file systems
+ath=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+
+[banner seen: Startup complete]
+guest functionally ready (mkdir on guest disk rc=0)
+
+===== STEP guest-mkdir : python3 /tmp/console_cmd.py MANMK 60 mkdir -p /data/zlib-forge
+echo "FORGE-BEGIN-""MANMK"; mkdir -p /data/zlib-forge; echo "FORGE-END-""MANMK" rc=$?
+FORGE-BEGIN-MANMK
+FORGE-END-MANMK rc=0
+
+===== STEP guest-deploy : python3 /tmp/console_cmd.py MANDEP 120 cd /data/zlib-forge && curl -s -O http://10.0.2.2:8899/build/example && curl -s -O http://10.0.2.2:8899/build/libz.a && curl -s -O http://10.0.2.2:8899/build/minigzip && curl -s -O http://10.0.2.2:8899/guest-test.sh && ls -l
+echo "FORGE-BEGIN-""MANDEP"; cd /data/zlib-forge && curl -s -O http://10.0.2.2:8899/build/example && curl -s -O http://10.0.2.2:8899/build/libz.a && curl -s -O http://10.0.2.2:8899/build/minigzip && curl -s -O http://10.0.2.2:8899/guest-test.sh && ls -l; echo "FORGE-END-""MANDEP" rc=$?
+FORGE-BEGIN-MANDEP
+FORGE-END-MANDEP rc=7
+
+===== STEP guest-chmod : python3 /tmp/console_cmd.py MANCH 60 cd /data/zlib-forge && chmod +x guest-test.sh example libz.a minigzip
+echo "FORGE-BEGIN-""MANCH"; cd /data/zlib-forge && chmod +x guest-test.sh example libz.a minigzip; echo "FORGE-END-""MANCH" rc=$?
+FORGE-BEGIN-MANCH
+chmod: guest-test.sh: No such file or directory
+chmod: example: No such file or directory
+chmod: libz.a: No such file or directory
+chmod: minigzip: No such file or directory
+FORGE-END-MANCH rc=1
+
+===== STEP guest-test : python3 /tmp/console_cmd.py MANTEST 300 cd /data/zlib-forge && sh guest-test.sh
+echo "FORGE-BEGIN-""MANTEST"; cd /data/zlib-forge && sh guest-test.sh; echo "FORGE-END-""MANTEST" rc=$?
+FORGE-BEGIN-MANTEST
+sh: guest-test.sh: No such file or directory
+FORGE-END-MANTEST rc=1
+
+===== STEP collect : collect_fn
+operator verdict: PASS=0 FAIL=0 -> FAIL
+
+===== STEP stop-http : bash -c kill $(cat /tmp/manual-http.pid)

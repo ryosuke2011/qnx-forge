@@ -1,0 +1,4 @@
+FORGE-RESULT: PASS zlib-example-suite
+FORGE-RESULT: PASS zlib-version-banner
+FORGE-RESULT: PASS minigzip-roundtrip
+operator verdict: PASS=3 FAIL=0 -> PASS
