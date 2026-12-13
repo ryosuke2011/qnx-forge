@@ -1,11 +1,11 @@
 {
   "project": "demo-broken",
-  "started": "2026-12-11T20:46:13+0000",
+  "started": "2026-12-13T10:50:19+0000",
   "stages": {
     "build": {
       "ok": true,
       "rc": 0,
-      "seconds": 0.01,
+      "seconds": 0.06,
       "log_tail": [
         "make: Entering directory '/home/hatch/workspace/hackathon-relate/qnx-forge/demo-broken'",
         "demo-broken: nothing to build",
@@ -16,7 +16,8 @@
     "boot": {
       "ok": true,
       "reused": true,
-      "seconds": 0.01
+      "seconds": 0.83,
+      "probe_seconds": 0.82
     },
     "deploy": {
       "ok": true,
@@ -26,7 +27,7 @@
     },
     "test": {
       "ok": false,
-      "seconds": 0.09,
+      "seconds": 0.1,
       "results": [
         {
           "name": "sanity-check",

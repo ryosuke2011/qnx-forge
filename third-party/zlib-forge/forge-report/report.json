@@ -1,11 +1,11 @@
 {
   "project": "zlib-forge",
-  "started": "2026-12-13T09:23:16+0000",
+  "started": "2026-12-13T10:50:38+0000",
   "stages": {
     "build": {
       "ok": true,
       "rc": 0,
-      "seconds": 3.53,
+      "seconds": 4.07,
       "log_tail": [
         "qcc -Vgcc_ntox86_64 -A build/libz.a build/obj/adler32.o build/obj/compress.o build/obj/crc32.o build/obj/deflate.o build/obj/infback.o build/obj/inffast.o build/obj/inflate.o build/obj/inftrees.o build/obj/trees.o build/obj/uncompr.o build/obj/zutil.o build/obj/gzclose.o build/obj/gzlib.o build/obj/gzread.o build/obj/gzwrite.o",
         "/home/hatch/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ar: creating build/libz.a",
@@ -22,7 +22,7 @@
         {
           "file": "build/libz.a",
           "size": 128332,
-          "sha256": "af3b2daa39b22d379d516a1c4ac45dd605a1f5ea8f3305d77e45380409474543"
+          "sha256": "44f75bd26ec330ea38317d3cf1e930353d3d1e9bd6d7346ac72927263076c2db"
         },
         {
           "file": "build/minigzip",
@@ -34,8 +34,8 @@
     "boot": {
       "ok": true,
       "reused": true,
-      "seconds": 0.86,
-      "probe_seconds": 0.86
+      "seconds": 1.0,
+      "probe_seconds": 1.0
     },
     "deploy": {
       "ok": true,
@@ -48,7 +48,7 @@
     },
     "test": {
       "ok": true,
-      "seconds": 0.47,
+      "seconds": 0.51,
       "results": [
         {
           "name": "zlib-example-suite",

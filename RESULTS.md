@@ -132,10 +132,12 @@ Forge itself:
 No new guest runs in this wave either (the shared guest was
 locked by a parallel task; the one host-side mechanic relied
 on below, `--html-only` regeneration, was re-verified against
-a copy of demo-broken: exit 0, report.html regenerated). What
-changed is the *surface* a reviewer lands on, following the
-pattern of the category's top entry (a live page + a stepped
-codelab):
+a copy of demo-broken: exit 0, report.html regenerated).
+Remedied the same day in Wave 5 below: the codelab has since
+been walked end to end in the guest, every checkpoint checked.
+What changed is the *surface* a reviewer lands on, following
+the pattern of the category's top entry (a live page + a
+stepped codelab):
 
 - evidence/index.html: the evidence index as a single
   self-contained page — verdict cards in result sentences
@@ -155,3 +157,35 @@ codelab):
   section separating the human's contract and evidence rules
   from the AI agent's implementation and run execution.
 - Unchanged, stated plainly: external adoption is still zero.
+
+## Wave 5 (2026-12-13): the codelab, walked end to end in the guest
+
+The Wave 4 caveat is closed. CODELAB.md was executed from
+Step 1 to Step 6 against the real guest (already-running QEMU
+reused via the serial socket; `--vm-dir` pointed at the actual
+image directory), with guest.lock held for the whole run and
+released after. Full transcript: CODELAB-RUN-2026-12-13.log.
+
+- Step 1, prerequisites: SDP env script, QEMU 8.2.2,
+  Python 3.12.3, `ifs.bin` + `disk-qemu.vmdk` all present.
+- Step 2, contract: the three result names
+  (`zlib-example-suite`, `zlib-version-banner`,
+  `minigzip-roundtrip`) read off the zlib guest-test.sh.
+- Step 3, `--html-only`: exit 0, and the regenerated
+  report.html is byte-identical to the committed file.
+- Step 4, negative control: exit 1, verdict FAIL with
+  `sanity-check` PASS and `intentional-failure` FAIL —
+  the checkpoint exactly. The fresh report overwrote
+  demo-broken/forge-report/.
+- Step 5, zlib: exit 0, verdict PASS, the same three results
+  all PASS, artifacts pinned by SHA-256 in report.json. The
+  first pass reused the existing `build/` (make no-op), so
+  the step was run a second time after `make clean`: the
+  qcc build ran end to end (4.07 s) and the guest still
+  reported PASS 3/3. The fresh report overwrote
+  third-party/zlib-forge/forge-report/.
+- Step 6, own project: a scratch two-file project (qcc
+  Makefile + guest-test.sh, kept outside the repo) verified
+  on its first run — exit 0, `myproj-hello` PASS.
+- Defects found: none. No Forge code changes were needed;
+  every checkpoint in the codelab matched as written.
