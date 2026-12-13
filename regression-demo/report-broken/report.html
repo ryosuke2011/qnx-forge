@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>QNX Forge report - qnx-watchdog</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 2em auto; max-width: 960px; padding: 0 1em; color: #1a1a1a; }
+h1 { font-size: 1.5em; margin-bottom: 0.2em; }
+h2 { font-size: 1.15em; margin-top: 1.6em; border-bottom: 2px solid #ddd; padding-bottom: 0.2em; }
+table { border-collapse: collapse; width: 100%; margin: 0.6em 0; }
+th, td { border: 1px solid #ccc; padding: 0.35em 0.6em; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; word-break: break-all; }
+pre { background: #f6f6f6; border: 1px solid #ddd; padding: 0.7em; overflow-x: auto; font-size: 0.85em; }
+.badge { display: inline-block; padding: 0.15em 0.7em; border-radius: 0.8em; color: #fff; font-weight: bold; }
+.pass { background: #1a7f37; } .fail { background: #cf222e; }
+.chip { display: inline-block; min-width: 3.2em; text-align: center; padding: 0.05em 0.4em; border-radius: 0.3em; color: #fff; font-weight: bold; font-size: 0.85em; }
+.meta { color: #555; }
+</style></head><body>
+<h1>QNX Forge report - qnx-watchdog</h1>
+<p><span class="badge fail">FAIL</span> see stages</p>
+<p class="meta">Started: 2026-12-13T09:12:16+0000</p>
+<h2>Stages</h2><table><tr><th>Stage</th><th>Status</th><th>Seconds</th><th>Details</th></tr>
+<tr><td>build</td><td><span class="chip pass">OK</span></td><td>2.1</td><td>rc=0</td></tr>
+<tr><td>boot</td><td><span class="chip pass">OK</span></td><td>0.06</td><td>guest reused</td></tr>
+<tr><td>deploy</td><td><span class="chip pass">OK</span></td><td>-</td><td>5 files deployed</td></tr>
+<tr><td>test</td><td><span class="chip fail">FAILED</span></td><td>209.15</td><td></td></tr>
+</table>
+<h2>Guest test results (2/10 PASS)</h2>
+<table><tr><th>Result</th><th>Test</th></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>healthy-feeds</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>hang-miss-detected</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>status-table</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>swarm-peak-64-clients</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>swarm-hang-misses-exact</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>swarm-all-departed-accounted</td></tr>
+<tr><td><span class="chip pass">PASS</span></td><td>chaos-no-missed-detections</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>chaos-no-false-detections</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>chaos-no-duplicate-misses</td></tr>
+<tr><td><span class="chip fail">FAIL</span></td><td>chaos-accounting-match</td></tr>
+</table>
+<h2>Artifacts (4)</h2>
+<table><tr><th>File</th><th>Size</th><th>SHA-256</th></tr>
+<tr><td>build/wdog</td><td>14.3 KiB (14688 B)</td><td class="mono">7c2245f73beda6015c6cd2686a21d366b1b9d735876f351b1643210a1ed97b0a</td></tr>
+<tr><td>build/wdog-chaos</td><td>13.6 KiB (13952 B)</td><td class="mono">21351371aff61fe69899dacf6e43ccd0573d649c23b61d55a7b516c2083ac75e</td></tr>
+<tr><td>build/wdog-client</td><td>13.5 KiB (13800 B)</td><td class="mono">f39d30f4489e05abfb704abcd901adaf97a15bce9e52dcb11c673ce090038c7d</td></tr>
+<tr><td>build/wdog-swarm</td><td>13.4 KiB (13760 B)</td><td class="mono">31d74fd2b1dca8e686d96f003aeb3dc277846392edc4154923f9f9bd52c1d059</td></tr>
+</table>
+<h2>Deployed files</h2><ul>
+<li>build/wdog</li>
+<li>build/wdog-chaos</li>
+<li>build/wdog-client</li>
+<li>build/wdog-swarm</li>
+<li>guest-test.sh</li>
+</ul>
+<h2>Build log (tail)</h2><pre>      |                        ^
+qcc -Vgcc_ntox86_64 -Wall -O2 -Isrc -o build/wdog-client src/wdog_client.c
+qcc -Vgcc_ntox86_64 -Wall -O2 -Isrc -o build/wdog-swarm src/wdog_swarm.c
+qcc -Vgcc_ntox86_64 -Wall -O2 -Isrc -o build/wdog-chaos src/wdog_chaos.c
+make: Leaving directory &#x27;/home/hatch/workspace/hackathon-relate/qnx-forge/regression-demo/project&#x27;</pre>
+<h2>Guest test transcript (tail)</h2><pre>FATE pid=2433044 fate=feeder budget_ms=500
+FATE pid=2433046 fate=feeder budget_ms=200
+FATE pid=2437141 fate=feeder budget_ms=500
+FATE pid=2445332 fate=feeder budget_ms=300
+FATE pid=2449429 fate=hanger budget_ms=500
+CHAOS stats registered=218 feeds=3444 misses=3369 vanished=75 worst_detect_us=86134 active=0
+CHAOS summary spawned=218 feeders=87 hangers=80 victims=51 expected_misses=80 duration_s=180 seed=20261211
+CHAOS-RECON spawned=218 hangers=80 miss_events=3369 missed_detections=0 false_detections=138 duplicate_misses=80 stats_misses=3369 stats_vanished=75 stats_registered=218
+FORGE-RESULT: PASS chaos-no-missed-detections
+FORGE-RESULT: FAIL chaos-no-false-detections
+FORGE-RESULT: FAIL chaos-no-duplicate-misses
+FORGE-RESULT: FAIL chaos-accounting-match
+--- detection latency distribution (all MISS lines, us) ---
+CHAOS-LAT n=3369 min=0 p50=2707 p95=6212 p99=59095 max=86134 mean=3733
+FORGE-END-TEST rc=0</pre>
+<p class="meta">Generated by QNX Forge (qnxforge.py). Hashes and sizes are those recorded in report.json for the artifacts that were deployed to the guest.</p>
+</body></html>

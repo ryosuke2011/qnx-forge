@@ -1,0 +1,11 @@
+--- a/src/wdog.c
++++ b/src/wdog.c
+@@ -149,7 +149,7 @@
+     pthread_mutex_lock(&lock);
+     client_t *c = find_client(ctp->info.pid, 0);
+     if (c) {
+-        c->deadline_ns = mono_ns() + c->budget_ns;
++        c->deadline_ns = mono_ns(); /* REGRESSION DEMO: budget term dropped */
+         c->missed = 0; /* a feed re-arms the miss accounting */
+         c->feeds++;
+         gstats.feeds++;

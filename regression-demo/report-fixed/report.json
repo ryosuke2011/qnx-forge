@@ -1,0 +1,120 @@
+{
+  "project": "qnx-watchdog",
+  "started": "2026-12-13T09:16:03+0000",
+  "stages": {
+    "build": {
+      "ok": true,
+      "rc": 0,
+      "seconds": 0.71,
+      "log_tail": [
+        "      |                   ^",
+        "src/wdog.c:230:24: warning: assignment to 'int (*)(resmgr_context_t *, void *, void *)' {aka 'int (*)(struct _resmgr_context *, void *, void *)'} from incompatible pointer type 'int (*)(resmgr_context_t *, void *, iofunc_ocb_t *)' {aka 'int (*)(struct _resmgr_context *, void *, struct _iofunc_ocb *)'} [-Wincompatible-pointer-types]",
+        "  230 |     io_funcs.close_ocb = io_close_ocb;",
+        "      |                        ^",
+        "make: Leaving directory '/home/hatch/workspace/hackathon-relate/qnx-forge/regression-demo/project'"
+      ],
+      "artifacts": [
+        {
+          "file": "build/wdog",
+          "size": 14688,
+          "sha256": "e3b6a4b09e552865fbd22e9883ffc4557a4694f06cbcfa61f33a8b719db39883"
+        },
+        {
+          "file": "build/wdog-chaos",
+          "size": 13952,
+          "sha256": "21351371aff61fe69899dacf6e43ccd0573d649c23b61d55a7b516c2083ac75e"
+        },
+        {
+          "file": "build/wdog-client",
+          "size": 13800,
+          "sha256": "f39d30f4489e05abfb704abcd901adaf97a15bce9e52dcb11c673ce090038c7d"
+        },
+        {
+          "file": "build/wdog-swarm",
+          "size": 13760,
+          "sha256": "31d74fd2b1dca8e686d96f003aeb3dc277846392edc4154923f9f9bd52c1d059"
+        }
+      ]
+    },
+    "boot": {
+      "ok": true,
+      "reused": true,
+      "seconds": 0.0
+    },
+    "deploy": {
+      "ok": true,
+      "files": [
+        "build/wdog",
+        "build/wdog-chaos",
+        "build/wdog-client",
+        "build/wdog-swarm",
+        "guest-test.sh"
+      ]
+    },
+    "test": {
+      "ok": true,
+      "seconds": 205.42,
+      "results": [
+        {
+          "name": "healthy-feeds",
+          "result": "PASS"
+        },
+        {
+          "name": "hang-miss-detected",
+          "result": "PASS"
+        },
+        {
+          "name": "status-table",
+          "result": "PASS"
+        },
+        {
+          "name": "swarm-peak-64-clients",
+          "result": "PASS"
+        },
+        {
+          "name": "swarm-hang-misses-exact",
+          "result": "PASS"
+        },
+        {
+          "name": "swarm-all-departed-accounted",
+          "result": "PASS"
+        },
+        {
+          "name": "chaos-no-missed-detections",
+          "result": "PASS"
+        },
+        {
+          "name": "chaos-no-false-detections",
+          "result": "PASS"
+        },
+        {
+          "name": "chaos-no-duplicate-misses",
+          "result": "PASS"
+        },
+        {
+          "name": "chaos-accounting-match",
+          "result": "PASS"
+        }
+      ],
+      "transcript_tail": [
+        "FATE pid=3960853 fate=feeder budget_ms=200",
+        "FATE pid=3960854 fate=feeder budget_ms=500",
+        "FATE pid=3964948 fate=feeder budget_ms=300",
+        "FATE pid=3964952 fate=hanger budget_ms=500",
+        "FATE pid=3977237 fate=victim budget_ms=300",
+        "CHAOS stats registered=219 feeds=3498 misses=80 vanished=219 worst_detect_us=209249 active=0",
+        "CHAOS summary spawned=219 feeders=87 hangers=80 victims=52 expected_misses=80 duration_s=180 seed=20261211",
+        "CHAOS-RECON spawned=219 hangers=80 miss_events=80 missed_detections=0 false_detections=0 duplicate_misses=0 stats_misses=80 stats_vanished=219 stats_registered=219",
+        "FORGE-RESULT: PASS chaos-no-missed-detections",
+        "FORGE-RESULT: PASS chaos-no-false-detections",
+        "FORGE-RESULT: PASS chaos-no-duplicate-misses",
+        "FORGE-RESULT: PASS chaos-accounting-match",
+        "--- detection latency distribution (all MISS lines, us) ---",
+        "CHAOS-LAT n=80 min=52 p50=3083 p95=9183 p99=39586 max=209249 mean=6633",
+        "FORGE-END-TEST rc=0"
+      ]
+    }
+  },
+  "verdict": "PASS",
+  "note": "all stages passed"
+}
